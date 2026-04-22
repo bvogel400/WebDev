@@ -1,0 +1,87 @@
+<button id="myBtn">Click me</button>
+<p id="output">Original text</p>
+
+<script>
+function changeText() {
+    // TODO: Get the paragraph by its id
+    var outputParagraph = document.getElementById("output");
+    // TODO: Use .textContent to change its text
+    outputParagraph.textContent = "Text has been changed!";
+}
+
+var btn = document.getElementById("myBtn");
+btn.addEventListener("click", changeText);
+</script>
+<input type="text" id="keyInput" placeholder="Type something">
+
+<script>
+function showKey(event) {
+    // TODO: Use alert() to display the key pressed
+    alert("Key pressed: " + event.key);
+}
+
+var input = document.getElementById("keyInput");
+input.addEventListener("keydown", showKey);
+</script>
+<a href="https://example.com" id="noGo">Don't go there!</a>
+
+<script>
+function stopLink(event) {
+    // TODO: Prevent the default behavior of the link
+    event.preventDefault();
+    // TODO: Show alert "Stay here!"
+    alert("Stay here!");
+}
+
+var link = document.getElementById("noGo");
+link.addEventListener("click", stopLink);
+</script>
+<div id="outer" style="padding: 20px; background: lightblue;">
+  Outer Div
+  <div id="inner" style="padding: 20px; background: lightcoral;">
+    Inner Div
+  </div>
+</div>
+
+<script>
+function outerClick() {
+    // TODO: Alert "Outer clicked!"
+        alert("Outer clicked!");
+}
+
+function innerClick(event) {
+    // TODO: Alert "Inner clicked!"
+        alert("Inner clicked!");
+    // BONUS: Try event.stopPropagation();
+    event.stopPropagation();
+}
+
+var outer = document.getElementById("outer");
+var inner = document.getElementById("inner");
+
+outer.addEventListener("click", outerClick);
+inner.addEventListener("click", innerClick);
+</script>
+<style>
+.box {
+    width: 100px;
+    height: 100px;
+    background-color: gray;
+}
+.highlight {
+    background-color: gold;
+}
+</style>
+
+<div class="box" id="toggleBox"></div>
+
+<script>
+function toggleHighlight() {
+    // TODO: Use classList.toggle to apply/remove the highlight class
+    var box = document.getElementById("toggleBox");
+    box.classList.toggle("highlight");
+}
+
+var box = document.getElementById("toggleBox");
+box.addEventListener("click", toggleHighlight);
+</script>

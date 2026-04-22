@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Whack-a-Mole Lite</title>
+  <style>
+    .gridStyle {
+      display: flex;
+      flex-wrap: wrap;
+      width: 320px;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .square {
+      width: 100px;
+      height: 100px;
+      background-color: rgba(240, 153, 153, 0.663);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      cursor: pointer;
+      border-radius: 8px;
+    }
+
+    .mole {
+      background-color: brown !important;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Score: <span id="score">0</span></h2>
+  <h3>Time Remaining: <span id="time">30</span> seconds</h3>
+  <div class="gridStyle" id="grid"></div>
+
+  <button onclick="startGame()">Start Game</button>
+  <p id="message"></p>
+
+  <script>
+    // GLOBAL VARIABLES
+    var score = 0;
+    var moleIndex = -1;
+    var moleTimer;
+    var squaresOfDivsAsArray = [];
+    var secondsPassed = 0;
+    var totalTime = 30;
+
+    // STEP 1: Draw the game grid
+    function drawGameGridWithFlexbox() {
+      var grid = document.getElementById("grid");
+      grid.innerHTML = "";
+      squaresOfDivsAsArray = [];
+
+      for (var index = 1; index <= 9; index++) {
+        var square = document.createElement("div");
+        square.id = "square-" + index;
+        square.classList.add("square");
+        square.addEventListener("click", handleClickOnSquare);
+        grid.appendChild(square);
+        squaresOfDivsAsArray.push(square);
+      }
+    }
+
+    // STEP 2: Handle clicks on squares
+    function handleClickOnSquare(event) {
+      var clickedSquare = event.target;
+
+      if (clickedSquare.classList.contains("mole")) {
+        score++;
+        document.getElementById("score").textContent = score;
+        removeMole();
+      }
+    }
+
+    // STEP 3: Show the mole in a random square
+    function showMole() {
+      removeMole();
+
+      var randomIndex = Math.floor(Math.random() * squaresOfDivsAsArray.length);
+      moleIndex = randomIndex;
+
+      var moleSquare = squaresOfDivsAsArray[randomIndex];
+      moleSquare.classList.add("mole");
+      moleSquare.textContent = "🐹";
+    }
+
+    // STEP 4: Remove the mole from the current square
+    function removeMole() {
+      if (moleIndex !== -1) {
+        var previousMoleSquare = squaresOfDivsAsArray[moleIndex];
+
+        if (previousMoleSquare) {
+          previousMoleSquare.classList.remove("mole");
+          previousMoleSquare.textContent = "";
+        }
+      }
+
+      moleIndex = -1;
+    }
+
+    // STEP 5: Start the game (COMPLETED FOR YOU)
+    function startGame() {
+      clearInterval(moleTimer); // 🔧 Prevent multiple intervals
+      score = 0;
+      secondsPassed = 0;
+
+      document.getElementById("score").textContent = score;
+      document.getElementById("time").textContent = totalTime;
+      document.getElementById("message").textContent = "";
+
+      drawGameGridWithFlexbox();
+
+      moleTimer = setInterval(runGameLoop, 1000);
+    }
+
+    // STEP 6: Main game loop runs every second (COMPLETED FOR YOU)
+    function runGameLoop() {
+      if (secondsPassed >= totalTime) {
+        // Stop the game after time is up
+        clearInterval(moleTimer);
+        removeMole();
+        document.getElementById("message").textContent =
+          "⏱️ Game Over! Final Score: " + score;
+        return;
+      }
+
+      // Show a new mole and update remaining time
+      showMole();
+      secondsPassed++;
+      document.getElementById("time").textContent = totalTime - secondsPassed;
+    }
+  </script>
+
+</body>
+</html>

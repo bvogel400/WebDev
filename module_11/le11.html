@@ -1,0 +1,76 @@
+<form>
+  <!-- TODO: Add proper label and input connection -->
+  <label for="customerName">Name</label>
+  <input type="text" id="customerName" name="name" required pattern="[A-Za-z ]{2,}" title="Enter at least 2 letters.">
+  <button type="submit">Submit</button>
+</form>
+<form>
+  <!-- TODO: Add required attributes where needed Make Username and Email required.-->
+  <input type="text" placeholder="Username" required />
+  <input type="password" placeholder="Optional Password" />
+  <input type="email" placeholder="Email" required />
+
+  <button type="submit">Submit</button>
+</form>
+<form>
+  <!-- TODO: Create a dropdown for flavor selection -->
+  <label for="flavor">Choose a flavor:</label>
+  <select id="flavor">
+    <!-- Add options here -->
+    <option value="">Select a flavor</option>
+    <option value="vanilla">Vanilla</option>
+    <option value="chocolate">Chocolate</option>
+    <option value="strawberry">Strawberry</option>
+    <option value="mint">Mint</option>
+    <option value="oreo">Oreo</option>
+  </select>
+
+  <button type="submit">Submit</button>
+</form>
+<form>
+  <!-- TODO: Add two radio buttons under the same name -->
+  <p>Choose a container:</p>
+  <!-- Add radio inputs here -->
+    <label><input type="radio" name="container" value="Cup"> Cup</label>
+    <label><input type="radio" name="container" value="Cone"> Cone</label>
+    <label><input type="radio" name="container" value="Bowl"> Bowl</label>
+
+  <button type="submit">Submit</button>
+</form>
+<form>
+  <!-- TODO: Add checkboxes for multiple toppings -->
+  <p>Select your toppings:</p>
+  <!-- Add checkbox inputs here -->
+    <label><input type="checkbox" name="topping" value="Sprinkles"> Sprinkles</label>
+    <label><input type="checkbox" name="topping" value="Chocolate Chips"> Chocolate Chips</label>
+    <label><input type="checkbox" name="topping" value="Whipped Cream"> Whipped Cream</label>
+    <label><input type="checkbox" name="topping" value="Caramel Sauce"> Caramel Sauce</label>
+
+  <button type="submit">Submit</button>
+</form>
+<form>
+  <label for="nameInput">Your Name:</label>
+  <input type="text" id="nameInput" />
+
+  <p>Hello, <span id="previewName">friend</span>!</p>
+
+  <button type="submit">Submit</button>
+</form>
+
+<script>
+  // TODO: Update #previewName as the user types
+    const nameInput = document.getElementById("nameInput");
+    const previewName = document.getElementById("previewName");
+    nameInput.addEventListener("input", function() {
+      const name = nameInput.value.trim();
+      previewName.textContent = name ? name : "friend";
+    });
+</script>
+<form>
+  <!-- TODO: Add a pattern and title to restrict input -->
+  <label for="username">Username:</label>
+  <input type="text" id="username" />
+  <input type="text" id="username" pattern="[A-Za-z0-9]{5,}" title="Username must be at least 5 characters long and contain only letters and numbers." />
+
+  <button type="submit">Submit</button>
+</form>

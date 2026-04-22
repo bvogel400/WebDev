@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Ice Cream Order Form</title>
+	<style>
+		body {
+			font-family: Arial, sans-serif;
+			margin: 24px;
+			line-height: 1.4;
+		}
+
+		form,
+		#confirmation {
+			max-width: 420px;
+		}
+
+		label,
+		fieldset,
+		textarea,
+		select {
+			display: block;
+			margin-bottom: 12px;
+		}
+
+		input[type="text"] {
+			display: block;
+			margin-bottom: 12px;
+		}
+
+		fieldset label {
+			display: inline-flex;
+			align-items: center;
+			gap: 6px;
+			margin-bottom: 6px;
+		}
+
+		fieldset input {
+			margin: 0;
+		}
+
+		fieldset {
+			padding: 10px;
+		}
+
+		textarea {
+			width: 100%;
+			min-height: 80px;
+		}
+
+		.hidden {
+			display: none;
+		}
+	</style>
+</head>
+<body>
+	<h1>Ice Cream Order Form</h1>
+
+	<form id="orderForm" action="lab11.html" method="get">
+		<label for="customerName">Name</label>
+		<input type="text" id="customerName" name="name" required pattern="[A-Za-z ]{2,}" title="Enter at least 2 letters.">
+
+		<label for="flavor">Flavor</label>
+		<select id="flavor" name="flavor" required>
+			<option value="">Choose a flavor</option>
+			<option value="Vanilla">Vanilla</option>
+			<option value="Chocolate">Chocolate</option>
+			<option value="Strawberry">Strawberry</option>
+            <option value="Orange Sherbet">Orange Sherbet</option>
+		</select>
+
+		<fieldset>
+			<legend>Container</legend>
+			<label><input type="radio" name="container" value="Cup" checked> Cup</label>
+			<label><input type="radio" name="container" value="Cone"> Cone</label>
+		</fieldset>
+
+		<fieldset>
+			<legend>Toppings</legend>
+			<label><input type="checkbox" name="toppings" value="Sprinkles"> Sprinkles</label>
+			<label><input type="checkbox" name="toppings" value="Chocolate Syrup"> Chocolate Syrup</label>
+			<label><input type="checkbox" name="toppings" value="Whipped Cream"> Whipped Cream</label>
+            <label><input type="checkbox" name="toppings" value="Gummy Bears"> Gummy Bears</label>
+		</fieldset>
+
+		<label for="instructions">Special Instructions</label>
+		<textarea id="instructions" name="instructions"></textarea>
+
+		<button type="submit">Submit Order</button>
+	</form>
+
+	<section id="confirmation" class="hidden">
+		<h2>Order Received</h2>
+		<p id="thankYouMessage"></p>
+		<p id="orderDetails"></p>
+		<button type="button" id="printButton">Print your order</button>
+	</section>
+
+	<script>
+		const form = document.getElementById("orderForm");
+		const confirmation = document.getElementById("confirmation");
+		const thankYouMessage = document.getElementById("thankYouMessage");
+		const orderDetails = document.getElementById("orderDetails");
+		const printButton = document.getElementById("printButton");
+		const params = new URLSearchParams(window.location.search);
+
+		function showConfirmation() {
+			const name = params.get("name");
+			const flavor = params.get("flavor");
+
+			if (!name || !flavor) {
+				return;
+			}
+
+			const container = params.get("container") || "Cup";
+			const toppings = params.getAll("toppings");
+			const instructions = params.get("instructions") || "None";
+
+			form.classList.add("hidden");
+			confirmation.classList.remove("hidden");
+			thankYouMessage.textContent = "Thank you, " + name + "! We got your " + flavor + " order!";
+			orderDetails.textContent =
+				"Container: " + container +
+				" | Toppings: " + (toppings.length ? toppings.join(", ") : "None") +
+				" | Instructions: " + instructions;
+		}
+
+		form.addEventListener("submit", function (event) {
+			const nameInput = document.getElementById("customerName");
+			const flavorInput = document.getElementById("flavor");
+
+			if (!nameInput.value.trim()) {
+				event.preventDefault();
+				alert("Please enter your name.");
+				nameInput.focus();
+				return;
+			}
+
+			if (!nameInput.checkValidity()) {
+				event.preventDefault();
+				alert("Please enter a valid name using letters only.");
+				nameInput.focus();
+				return;
+			}
+
+			if (!flavorInput.value) {
+				event.preventDefault();
+				alert("Please choose a flavor.");
+				flavorInput.focus();
+			}
+		});
+
+		printButton.addEventListener("click", function () {
+			window.print();
+		});
+
+		showConfirmation();
+	</script>
+</body>
+</html>

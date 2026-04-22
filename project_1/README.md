@@ -32,8 +32,8 @@ This multi-page website showcases my background, resume, hobbies, and software p
 - `images/` (media assets)
 
 ## Publishing
-- Published website link: `ADD_YOUR_GITHUB_PAGES_OR_UVM_LINK_HERE`
-- Repository link: `ADD_YOUR_GITHUB_REPOSITORY_LINK_HERE`
+- Published website link: `https://bvogel400.github.io/index.html`
+- Repository link: `https://github.com/bvogel400/bvogel400.github.io/tree/main`
 
 ## Collaboration
 This project was completed individually.

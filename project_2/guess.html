@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guess the Number</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>Guess the Number</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="rps.html">Rock Paper Scissors</a>
+      <a href="guess.html">Guess the Number</a>
+      <a href="memory.html">Memory Match</a>
+    </nav>
+  </header>
+
+  <main>
+    <section>
+      <p id="welcome-player"></p>
+      <p>Guess a number from 1 to 20.</p>
+      <form id="guess-form" novalidate>
+        <label for="guess-input">Your Guess</label>
+        <input id="guess-input" type="number" min="1" max="20" required>
+        <button type="submit">Submit Guess</button>
+      </form>
+      <button id="new-round" type="button">New Round</button>
+    </section>
+
+    <section>
+      <p id="guess-result">No guesses yet.</p>
+      <p id="attempt-count">Attempts: 0</p>
+      <p id="best-score">Best round: -</p>
+    </section>
+  </main>
+
+  <script src="scripts/common.js"></script>
+  <script src="scripts/guess.js"></script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mini Game Hub</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>Mini Game Hub</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="rps.html">Rock Paper Scissors</a>
+      <a href="guess.html">Guess the Number</a>
+      <a href="memory.html">Memory Match</a>
+    </nav>
+  </header>
+
+  <main>
+    <section>
+      <h2>Player Setup</h2>
+      <form id="player-form" novalidate>
+        <label for="player-name">Player Name</label>
+        <input id="player-name" name="playerName" type="text" required>
+
+        <label for="game-select">Choose a Game</label>
+        <select id="game-select" name="selectedGame" required>
+          <option value="">Select one</option>
+          <option value="rps.html">Rock Paper Scissors</option>
+          <option value="guess.html">Guess the Number</option>
+          <option value="memory.html">Memory Match</option>
+        </select>
+
+        <button type="submit">Save Player</button>
+      </form>
+      <p id="player-message" aria-live="polite"></p>
+      <p><a id="start-link" href="rps.html">Start Selected Game</a></p>
+    </section>
+
+    <section>
+      <h2>Current Player</h2>
+      <p id="current-player">No player saved yet.</p>
+    </section>
+
+    <section>
+      <h2>High Scores</h2>
+      <ul id="score-list">
+        <li>Rock Paper Scissors: 0</li>
+        <li>Guess the Number: 0</li>
+        <li>Memory Match: 0</li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="scripts/common.js"></script>
+  <script src="scripts/index.js"></script>
+</body>
+</html>

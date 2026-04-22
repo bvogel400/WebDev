@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>JavaScript In-Class Activities - Basic DOM Manipulation</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        .highlight { background-color: yellow; }
+    </style>
+</head>
+<body>
+
+    <h1>JavaScript In-Class Activities - Basic DOM Manipulation</h1>
+
+    <!-- Activity 1: Change Text Content -->
+    <h3>Activity 1: Change Text Content</h3>
+    <p id="text">Original text here</p>
+    <button onclick="changeText()">Change Text</button>
+
+    <script>
+        function changeText() {
+            // TODO: Select the paragraph using getElementById and change its text content
+            document.getElementById("text").textContent = "Text has been changed!";
+        }
+    </script>
+
+    <hr>
+
+    <!-- Activity 2: Add and Remove Elements -->
+    <h3>Activity 2: Add and Remove Elements</h3>
+    <ul id="itemList">
+        <li>Item 1</li>
+        <li>Item 2</li>
+    </ul>
+    <button onclick="addItem()">Add Item</button>
+    <button onclick="removeItem()">Remove Last Item</button>
+
+    <script>
+        function addItem() {
+            // TODO: Create a new list item and append it to the list
+            const newItem = document.createElement("li");
+            newItem.textContent = `Item ${document.getElementById("itemList").children.length + 1}`;
+            document.getElementById("itemList").appendChild(newItem);
+        }
+
+        function removeItem() {
+            // TODO: Remove the last item from the list if it exists
+            const itemList = document.getElementById("itemList");
+            if (itemList.children.length > 0) {
+                itemList.removeChild(itemList.lastChild);
+            }
+        }
+    </script>
+
+    <hr>
+
+    <!-- Activity 3: Toggle Class -->
+    <h3>Activity 3: Toggle Highlight</h3>
+    <p id="toggleText">Click the button to highlight this text.</p>
+    <button onclick="toggleHighlight()">Toggle Highlight</button>
+
+    <script>
+        function toggleHighlight() {
+            // TODO: Use classList.toggle to add/remove the "highlight" class from the paragraph
+            document.getElementById("toggleText").classList.toggle("highlight");
+        }
+    </script>
+
+</body>
+</html>

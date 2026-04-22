@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Memory Match</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>Memory Match</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="rps.html">Rock Paper Scissors</a>
+      <a href="guess.html">Guess the Number</a>
+      <a href="memory.html">Memory Match</a>
+    </nav>
+  </header>
+
+  <main>
+    <section>
+      <p id="welcome-player"></p>
+      <p>Find all matching pairs.</p>
+      <button id="reset-memory" type="button">Reset Game</button>
+    </section>
+
+    <section>
+      <div id="memory-board"></div>
+      <p id="memory-status">Matches: 0</p>
+      <p id="turn-count">Turns: 0</p>
+      <p id="best-score">Best round: -</p>
+    </section>
+  </main>
+
+  <script src="scripts/common.js"></script>
+  <script src="scripts/memory.js"></script>
+</body>
+</html>

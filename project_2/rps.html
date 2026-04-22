@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rock Paper Scissors</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>Rock Paper Scissors</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="rps.html">Rock Paper Scissors</a>
+      <a href="guess.html">Guess the Number</a>
+      <a href="memory.html">Memory Match</a>
+    </nav>
+  </header>
+
+  <main>
+    <section>
+      <p id="welcome-player"></p>
+      <p>Choose one move:</p>
+      <button data-move="rock">Rock</button>
+      <button data-move="paper">Paper</button>
+      <button data-move="scissors">Scissors</button>
+    </section>
+
+    <section>
+      <p id="round-result">No rounds played yet.</p>
+      <p id="wins-count">Wins: 0</p>
+      <p id="losses-count">Losses: 0</p>
+      <p id="ties-count">Ties: 0</p>
+      <p id="current-streak">Current Win Streak: 0</p>
+      <p id="best-score">High Win Streak: 0</p>
+    </section>
+  </main>
+
+  <script src="scripts/common.js"></script>
+  <script src="scripts/rps.js"></script>
+</body>
+</html>
